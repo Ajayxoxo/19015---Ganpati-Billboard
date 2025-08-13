@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Looping video with audio</title>
+  <style>
+    body { margin: 0; display: grid; place-items: center; min-height: 100vh; }
+    video { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- Replace video.mp4/webm with your file(s) -->
+  <video id="vid" autoplay muted loop controls playsinline preload="auto">
+    <source src="video.mp4" type="video/mp4" />
+    <source src="video.webm" type="video/webm" />
+    Your browser does not support HTML5 video.
+  </video>
+
+  <script>
+    // Optional: show a one-click “Play with sound” if you want to hint the user.
+    // This preserves audio because the user is interacting.
+    const v = document.getElementById('vid');
+
+    // If you *want* it to try to start immediately, you can do:
+    // v.play().catch(() => {
+    //   // Autoplay with sound is blocked in most browsers.
+    //   // You could display a custom play button here if desired.
+    // });
+
+    // Ensures video keeps looping even on odd streams (loop handles mp4/webm already)
+    v.addEventListener('ended', () => { v.currentTime = 0; v.play(); });
+  </script>
+</body>
+</html>
